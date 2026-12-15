@@ -46,8 +46,13 @@ public final class com/ibabyblue/amedia/preload/AMediaPreloadSessionFactory {
 	public static final fun create (Landroid/content/Context;Lcom/ibabyblue/amedia/cache/AMediaCache;Lcom/ibabyblue/amedia/preload/AMediaPreloadConfiguration;Lcom/ibabyblue/amedia/core/AMediaControllerConfiguration;)Lcom/ibabyblue/amedia/preload/AMediaPreloadSession;
 	public static final fun create (Landroid/content/Context;Lcom/ibabyblue/amedia/preload/AMediaPreloadConfiguration;)Lcom/ibabyblue/amedia/preload/AMediaPreloadSession;
 	public static final fun create (Landroid/content/Context;Lcom/ibabyblue/amedia/preload/AMediaPreloadConfiguration;Lcom/ibabyblue/amedia/core/AMediaControllerConfiguration;)Lcom/ibabyblue/amedia/preload/AMediaPreloadSession;
+	public static final fun create (Landroid/content/Context;Lcom/ibabyblue/amedia/preload/AMediaStreamingBufferConfiguration;)Lcom/ibabyblue/amedia/preload/AMediaPreloadSession;
+	public static final fun create (Landroid/content/Context;Lcom/ibabyblue/amedia/preload/AMediaStreamingBufferConfiguration;Lcom/ibabyblue/amedia/cache/AMediaCache;)Lcom/ibabyblue/amedia/preload/AMediaPreloadSession;
+	public static final fun create (Landroid/content/Context;Lcom/ibabyblue/amedia/preload/AMediaStreamingBufferConfiguration;Lcom/ibabyblue/amedia/cache/AMediaCache;Lcom/ibabyblue/amedia/preload/AMediaPreloadConfiguration;)Lcom/ibabyblue/amedia/preload/AMediaPreloadSession;
+	public static final fun create (Landroid/content/Context;Lcom/ibabyblue/amedia/preload/AMediaStreamingBufferConfiguration;Lcom/ibabyblue/amedia/cache/AMediaCache;Lcom/ibabyblue/amedia/preload/AMediaPreloadConfiguration;Lcom/ibabyblue/amedia/core/AMediaControllerConfiguration;)Lcom/ibabyblue/amedia/preload/AMediaPreloadSession;
 	public static synthetic fun create$default (Landroid/content/Context;Lcom/ibabyblue/amedia/cache/AMediaCache;Lcom/ibabyblue/amedia/preload/AMediaPreloadConfiguration;Lcom/ibabyblue/amedia/core/AMediaControllerConfiguration;ILjava/lang/Object;)Lcom/ibabyblue/amedia/preload/AMediaPreloadSession;
 	public static synthetic fun create$default (Landroid/content/Context;Lcom/ibabyblue/amedia/preload/AMediaPreloadConfiguration;Lcom/ibabyblue/amedia/core/AMediaControllerConfiguration;ILjava/lang/Object;)Lcom/ibabyblue/amedia/preload/AMediaPreloadSession;
+	public static synthetic fun create$default (Landroid/content/Context;Lcom/ibabyblue/amedia/preload/AMediaStreamingBufferConfiguration;Lcom/ibabyblue/amedia/cache/AMediaCache;Lcom/ibabyblue/amedia/preload/AMediaPreloadConfiguration;Lcom/ibabyblue/amedia/core/AMediaControllerConfiguration;ILjava/lang/Object;)Lcom/ibabyblue/amedia/preload/AMediaPreloadSession;
 }
 
 public final class com/ibabyblue/amedia/preload/AMediaPreloadState {
@@ -63,6 +68,24 @@ public final class com/ibabyblue/amedia/preload/AMediaPreloadState {
 	public final fun getAnchorEntryId ()Ljava/lang/String;
 	public final fun getEntryIds ()Ljava/util/List;
 	public final fun getPreloadingEnabled ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ibabyblue/amedia/preload/AMediaStreamingBufferConfiguration {
+	public fun <init> (IIII)V
+	public synthetic fun <init> (IIIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun copy (IIII)Lcom/ibabyblue/amedia/preload/AMediaStreamingBufferConfiguration;
+	public static synthetic fun copy$default (Lcom/ibabyblue/amedia/preload/AMediaStreamingBufferConfiguration;IIIIILjava/lang/Object;)Lcom/ibabyblue/amedia/preload/AMediaStreamingBufferConfiguration;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxBufferMillis ()I
+	public final fun getMinBufferMillis ()I
+	public final fun getPlaybackBufferMillis ()I
+	public final fun getRebufferMillis ()I
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }

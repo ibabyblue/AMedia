@@ -2,6 +2,15 @@
 
 All notable changes to AMedia are documented in this file.
 
+## 0.1.2 - 2026-12-15
+
+### Added
+
+- Tune the active streaming buffer in a preload session using the optional
+  `AMediaStreamingBufferConfiguration` factory overload. Existing entry points retain their
+  defaults. Local playback and neighboring preload budgets remain independent.
+- Validate thresholds before acquiring resources and cover cached and uncached sessions on device.
+
 ## 0.1.1 - 2026-10-26
 
 ### Fixed

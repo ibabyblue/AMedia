@@ -59,12 +59,35 @@ public object AMediaPreloadSessionFactory {
         controllerConfiguration,
     )
 
+    /**
+     * Creates a session with a custom active streaming buffer. Local playback keeps Media3 defaults.
+     *
+     * @param context Application or activity context.
+     * @param streamingBuffer Buffering targets for the current stream.
+     * @param cache Optional shared disk cache.
+     * @param configuration Independent preload budgets for neighboring items.
+     * @param controllerConfiguration Playback policy for the shared player.
+     * @return A session the caller must release.
+     */
+    @JvmStatic
+    @JvmOverloads
+    public fun create(
+        context: Context,
+        streamingBuffer: AMediaStreamingBufferConfiguration,
+        cache: AMediaCache? = null,
+        configuration: AMediaPreloadConfiguration = AMediaPreloadConfiguration(),
+        controllerConfiguration: AMediaControllerConfiguration = AMediaControllerConfiguration(),
+    ): AMediaPreloadSession = createInternal(
+        context, cache, configuration, controllerConfiguration, streamingBuffer,
+    )
+
     @OptIn(ExperimentalAMediaApi::class)
     private fun createInternal(
         context: Context,
         cache: AMediaCache?,
         configuration: AMediaPreloadConfiguration,
         controllerConfiguration: AMediaControllerConfiguration,
+        streamingBuffer: AMediaStreamingBufferConfiguration? = null,
     ): AMediaPreloadSession {
         val appContext = context.applicationContext
         val cacheLease = cache?.let(AMediaCacheMedia3Interop::retain)
@@ -75,6 +98,16 @@ public object AMediaPreloadSessionFactory {
                     PlayerId.PRELOAD.name,
                     configuration.maxPreloadBufferBytes,
                 )
+                .apply {
+                    if (streamingBuffer != null) {
+                        setBufferDurationsMsForStreaming(
+                            streamingBuffer.minBufferMillis,
+                            streamingBuffer.maxBufferMillis,
+                            streamingBuffer.playbackBufferMillis,
+                            streamingBuffer.rebufferMillis,
+                        )
+                    }
+                }
                 .build()
             val builder = DefaultPreloadManager.Builder(appContext, targetControl)
                 .setLoadControl(loadControl)

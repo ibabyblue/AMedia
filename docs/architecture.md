@@ -40,6 +40,10 @@ same Media3 builder. Ordered entries may be audio, video, or mixed media. `hint`
 priority without starting playback; `play` obtains the preloaded source and activates it. Total
 preload buffer allocation has a configurable budget; it is not a cap on all player/process memory.
 
+The optional streaming buffer policy configures the shared load control via
+`setBufferDurationsMsForStreaming`. Only the active streaming player uses these duration targets.
+Preloading uses its own player ID and byte budget. Local media keeps the Media3 defaults.
+
 After an `update` has executed on the player looper, the manager holds only the submitted entry set.
 Eviction and replacement must remove by the stored MediaItem, not the original MediaSource: Media3
 wraps sources before storing them. Reordering also replaces sources and must release the old

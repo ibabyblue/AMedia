@@ -3,7 +3,7 @@
 AMedia is a Kotlin-first audio and video playback toolkit for Android and Jetpack Compose. It uses
 AndroidX Media3 internally, but exposes stable AMedia-owned models, state, events, and Compose APIs.
 
-This maintenance branch releases `0.1.1`, an API-compatible patch for `0.1.0`.
+This maintenance branch releases `0.1.2`, an API-compatible patch for `0.1.1`.
 It does not include the separate `0.2.x` audio-amplitude feature line.
 
 ## Why AMedia
@@ -47,9 +47,9 @@ It does not include the separate `0.2.x` audio-amplitude feature line.
 ```kotlin
 repositories { maven { url = uri("https://jitpack.io") } }
 dependencies {
-    implementation("com.github.ibabyblue.AMedia:amedia:0.1.1")
-    implementation("com.github.ibabyblue.AMedia:amedia-preload:0.1.1")
-    implementation("com.github.ibabyblue.AMedia:amedia-cache:0.1.1")
+    implementation("com.github.ibabyblue.AMedia:amedia:0.1.2")
+    implementation("com.github.ibabyblue.AMedia:amedia-preload:0.1.2")
+    implementation("com.github.ibabyblue.AMedia:amedia-cache:0.1.2")
 }
 ```
 
@@ -69,9 +69,9 @@ repositories {
 }
 
 dependencies {
-    implementation("io.github.ibabyblue:amedia:0.1.1")
-    implementation("io.github.ibabyblue:amedia-compose-material3:0.1.1")
-    implementation("io.github.ibabyblue:amedia-preload:0.1.1")
+    implementation("io.github.ibabyblue:amedia:0.1.2")
+    implementation("io.github.ibabyblue:amedia-compose-material3:0.1.2")
+    implementation("io.github.ibabyblue:amedia-preload:0.1.2")
 }
 ```
 
@@ -138,6 +138,28 @@ index retain their sources. Keep the submitted list bounded (for example, the cu
 its two neighbors). A duration/byte preload budget does not bound the number of managed sources.
 Removing the currently playing entry from the preload set does not itself stop playback; the
 player retains its own ownership until playback changes or the session is released.
+
+### Active streaming buffer
+
+Short looping streams can buffer many repetitions. To tune only the active stream, pass
+`AMediaStreamingBufferConfiguration` when creating the session.
+
+```kotlin
+val session = AMediaPreloadSessionFactory.create(
+    context = context,
+    cache = cache,
+    streamingBuffer = AMediaStreamingBufferConfiguration(
+        minBufferMillis = 3_000,
+        maxBufferMillis = 8_000,
+    ),
+)
+```
+
+These are example loading targets. Actual buffered time can exceed the target. The default
+start and rebuffer thresholds are 1,000 and 2,000 ms. Neither threshold may exceed the
+minimum. Local media and adjacent preload budgets keep their existing settings. An HTTPS
+media item still uses streaming targets when served from the disk cache. Omit the argument
+to keep Media3 defaults for all sources.
 
 ## Optional cache
 
@@ -267,7 +289,7 @@ notification to be visible. Media3 still owns foreground-service timing and syst
 
 AMedia supports progressive media plus Media3 HLS and DASH, external subtitles, Widevine-style DRM
 configuration, queues, and streaming cache. Offline downloads, casting, ads, and a MediaLibrary
-catalog service are intentionally outside `0.1.1`.
+catalog service are intentionally outside `0.1.2`.
 
 See [architecture](docs/architecture.md) for invariants, [QA](docs/qa.md) for release checks,
 and [publishing](docs/publishing.md) for the maintenance release procedure.

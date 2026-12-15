@@ -1,4 +1,4 @@
-# AMedia 0.1.1 QA checklist
+# AMedia 0.1.2 QA checklist
 
 ## Automated gates
 
@@ -22,6 +22,10 @@ module with its checked-in ABI file.
 - Rotate or recreate the activity; expect no leaked player and no duplicate audio.
 
 ## Generic preloading
+
+- Run `StreamingBufferTest` to verify the player receives the requested streaming thresholds
+  with and without a disk cache. Check default factory behavior, local media targets, and the
+  separate preload byte target.
 
 - Run `AMediaPreloadRetentionTest`: advancing 40 three-entry windows must retain 3 managed
   sources, not 42. Changed-URI replacements must retain one source, and reordering must release
